@@ -12,10 +12,10 @@
         <!-- Campo Honeypot Oculto (dejar completamente vacío) -->
         <div style="display: none; visibility: hidden; position: absolute; left: -9999px;" aria-hidden="true">
             <label for="secondary_email">Correo Alternativo (Dejar en blanco)</label>
-            <input type="email" id="secondary_email" name="secondary_email" autocomplete="off" tabindex="-1" value="">
+            <input type="text" id="secondary_email" name="secondary_email" autocomplete="off" tabindex="-1" value="">
             
             <label for="website_url">Sitio Web (Dejar en blanco)</label>
-            <input type="url" id="website_url" name="website_url" autocomplete="off" tabindex="-1" value="">
+            <input type="text" id="website_url" name="website_url" autocomplete="off" tabindex="-1" value="">
         </div>
 
         <!-- Campos de control de tiempo y firma -->
@@ -24,8 +24,14 @@
 
         <!-- Mensaje de error general para CAPTCHA -->
         @if ($errors->has('captcha_time'))
-            <div class="mb-4 p-3 bg-red-100 dark:bg-red-900 border border-red-400 dark:border-red-700 text-red-700 dark:text-red-300 rounded text-sm font-medium">
-                {{ $errors->first('captcha_time') }}
+            <div class="mb-6 flex items-start p-4 text-sm text-red-800 bg-red-50 border border-red-300 rounded-lg dark:bg-gray-800 dark:text-red-400 dark:border-red-800 shadow-sm" role="alert">
+                <svg class="flex-shrink-0 inline w-5 h-5 me-3 mt-[2px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM10 15a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm1-4a1 1 0 0 1-2 0V6a1 1 0 0 1 2 0v5Z"/>
+                </svg>
+                <div>
+                    <span class="font-bold block mb-1">¡Acción bloqueada!</span>
+                    {{ $errors->first('captcha_time') }}
+                </div>
             </div>
         @endif
 

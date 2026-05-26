@@ -15,7 +15,7 @@ class CaptchaAlternativeTest extends TestCase
      */
     public function test_successful_registration_with_valid_captcha(): void
     {
-        $captchaTime = time() - 3; // Formulario cargado hace 3 segundos (satisface time-trap)
+        $captchaTime = time() - 35; // Formulario cargado hace 35 segundos (satisface time-trap de 30s)
         $captchaSign = hash_hmac('sha256', $captchaTime . '|' . 'test-session-id', config('app.key'));
 
         $response = $this->post('/register', [
@@ -41,7 +41,7 @@ class CaptchaAlternativeTest extends TestCase
      */
     public function test_registration_fails_if_honeypot_field_is_filled(): void
     {
-        $captchaTime = time() - 3;
+        $captchaTime = time() - 35;
         $captchaSign = hash_hmac('sha256', $captchaTime . '|' . 'test-session-id', config('app.key'));
 
         $response = $this->post('/register', [
@@ -60,7 +60,7 @@ class CaptchaAlternativeTest extends TestCase
     }
 
     /**
-     * Test registration is rejected if it is submitted too fast (less than 2 seconds).
+     * Test registration is rejected if it is submitted too fast (less than 30 seconds).
      */
     public function test_registration_fails_if_submitted_too_fast(): void
     {
@@ -87,7 +87,7 @@ class CaptchaAlternativeTest extends TestCase
      */
     public function test_registration_fails_if_signature_is_invalid(): void
     {
-        $captchaTime = time() - 3;
+        $captchaTime = time() - 35;
         $captchaSign = 'invalid-signature-12345'; // Firma inválida
 
         $response = $this->post('/register', [

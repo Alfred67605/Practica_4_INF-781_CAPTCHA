@@ -18,7 +18,7 @@ class RegistrationTest extends TestCase
 
     public function test_new_users_can_register(): void
     {
-        $captchaTime = time() - 3;
+        $captchaTime = time() - 35;
         $captchaSign = hash_hmac('sha256', $captchaTime . '|' . 'test-session-id', config('app.key'));
 
         $response = $this->post('/register', [

@@ -47,12 +47,12 @@ class HoneypotAdvancedRule implements ValidationRule
             return;
         }
 
-        // 4. Validar Time-trap: comprobar si el envío es demasiado rápido (mínimo 2 segundos)
+        // 4. Validar Time-trap: comprobar si el envío es demasiado rápido (mínimo 30 segundos)
         $currentTime = time();
         $timeElapsed = $currentTime - (int)$time;
 
-        if ($timeElapsed < 2) {
-            $fail('Envío demasiado rápido. Por favor, espere al menos 2 segundos antes de enviar el formulario.');
+        if ($timeElapsed < 30) {
+            $fail('Envío demasiado rápido. Por favor, espere al menos 30 segundos antes de enviar el formulario.');
             return;
         }
 
